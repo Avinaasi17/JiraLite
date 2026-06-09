@@ -50,8 +50,18 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
+
         String token =
                 header.substring(7);
+
+        System.out.println("TOKEN = " + token);
+
+        if (!jwtService.isTokenValid(token)) {
+            System.out.println("INVALID TOKEN");
+            filterChain.doFilter(request, response);
+            return;
+        }
+
 
         try {
 
